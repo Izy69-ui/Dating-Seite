@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Exklusive Singles</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+    radial-gradient(circle at top,#4a0012 0%,#120008 35%,#050505 100%);
+    color:#fff;
+    min-height:100vh;
+    padding:20px;
+}
+
+/* MAIN CONTAINER */
+
+.wrapper{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:28px;
+    background:rgba(15,15,15,0.88);
+    backdrop-filter:blur(12px);
+    box-shadow:
+    0 0 60px rgba(255,0,80,0.18),
+    0 0 120px rgba(255,0,120,0.08);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    padding:60px 25px;
+    background:
+    linear-gradient(
+    135deg,
+    rgba(255,0,98,0.22),
+    rgba(120,0,255,0.18)
+    );
+    position:relative;
+}
+
+.header::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0,0,0,0.35)
+    );
+}
+
+.header h1{
+    position:relative;
+    z-index:2;
+    font-size:clamp(34px,6vw,64px);
+    line-height:1.15;
+    font-weight:800;
+    color:#fff;
+    text-shadow:0 0 25px rgba(255,0,120,0.4);
+}
+
+/* CONTENT */
+
+.content{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+/* LEFT SIDE */
+
+.left{
+    flex:1 1 500px;
+    padding:60px 50px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:28px;
+    padding:22px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.06);
+    transition:0.3s ease;
+}
+
+.feature:hover{
+    transform:translateY(-4px);
+    background:rgba(255,255,255,0.07);
+}
+
+.icon{
+    font-size:28px;
+}
+
+.feature p{
+    font-size:clamp(16px,2vw,23px);
+    line-height:1.5;
+    color:#f5f5f5;
+}
+
+/* RIGHT SIDE */
+
+.right{
+    flex:1 1 450px;
+    min-height:100%;
+    position:relative;
+}
+
+.right img{
+    width:100%;
+    height:100%;
+    min-height:650px;
+    object-fit:cover;
+    display:block;
+}
+
+/* DARK OVERLAY */
+
+.right::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+    to top,
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.05)
+    );
+}
+
+/* BOTTOM */
+
+.bottom{
+    text-align:center;
+    padding:70px 25px;
+    background:
+    linear-gradient(
+    to top,
+    rgba(255,0,98,0.08),
+    rgba(0,0,0,0)
+    );
+}
+
+.quote{
+    font-size:clamp(24px,4vw,38px);
+    color:#ffd4e6;
+    font-style:italic;
+    margin-bottom:28px;
+    line-height:1.5;
+    font-weight:500;
+}
+
+.text{
+    font-size:clamp(18px,3vw,28px);
+    line-height:1.6;
+    color:#ffffff;
+    margin-bottom:45px;
+}
+
+/* BUTTON */
+
+.button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    text-decoration:none;
+    color:#fff;
+    font-size:clamp(20px,3vw,32px);
+    font-weight:800;
+    padding:24px 52px;
+    border-radius:18px;
+    background:
+    linear-gradient(
+    135deg,
+    #ff0066,
+    #ff3d7f,
+    #ff0055
+    );
+    box-shadow:
+    0 0 25px rgba(255,0,102,0.6),
+    0 0 60px rgba(255,0,102,0.35);
+    transition:0.35s ease;
+    animation:pulse 2s infinite;
+    max-width:100%;
+}
+
+.button:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:
+    0 0 35px rgba(255,0,102,0.85),
+    0 0 80px rgba(255,0,102,0.45);
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.04);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* TABLET */
+
+@media(max-width:992px){
+
+    .content{
+        flex-direction:column;
+    }
+
+    .left{
+        width:100%;
+        padding:45px 28px;
+    }
+
+    .right{
+        width:100%;
+    }
+
+    .right img{
+        min-height:500px;
+    }
+
+    .bottom{
+        padding:55px 20px;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:0;
+        background:#080808;
+    }
+
+    .wrapper{
+        border-radius:0;
+    }
+
+    .header{
+        padding:45px 18px;
+    }
+
+    .header h1{
+        font-size:38px;
+    }
+
+    .left{
+        padding:30px 18px;
+    }
+
+    .feature{
+        padding:18px;
+        gap:14px;
+        border-radius:16px;
+    }
+
+    .feature p{
+        font-size:17px;
+    }
+
+    .right img{
+        min-height:350px;
+    }
+
+    .bottom{
+        padding:45px 18px 60px;
+    }
+
+    .button{
+        width:100%;
+        padding:22px;
+        font-size:24px;
+        border-radius:16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="header">
+        <h1>
+            🔥 Heiße Singles<br>
+            warten bereits auf dich... 🔥
+        </h1>
+    </div>
+
+    <div class="content">
+
+        <div class="left">
+
+            <div class="feature">
+                <div class="icon">😈</div>
+                <p>100% anonym und diskret</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">⚡</div>
+                <p>Kostenlose Registrierung in wenigen Sekunden</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">📍</div>
+                <p>Finde attraktive Singles in deiner Nähe</p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">💋</div>
+                <p>Chatte sofort mit Personen, die online sind</p>
+            </div>
+
+        </div>
+
+        <div class="right">
+            <img src="https://citascasuales.net/images/pic01.jpg" alt="Singles Dating">
+        </div>
+
+    </div>
+
+    <div class="bottom">
+
+        <div class="quote">
+            „Ich habe innerhalb weniger Minuten jemanden kennengelernt...“
+        </div>
+
+        <div class="text">
+            👉 Schau jetzt nach, wer online ist und auf dich wartet.
+        </div>
+
+        <a href="https://clicknlook.site/a/v2yG2tAol8IADN3" class="button">
+            🔥 JETZT ENTDECKEN →
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
